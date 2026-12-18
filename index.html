@@ -109,10 +109,10 @@ const STUDENTS = [
 ];
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-window.addEventListener('DOMContentLoaded', function () { if (!localStorage.getItem('educonnect_session')) { openLogin(); } });
+window.addEventListener('DOMContentLoaded', function () { openLogin(); });
 function toggleMenu(btn){const n=document.getElementById('mnav');n.classList.toggle('open');btn.setAttribute('aria-expanded',n.classList.contains('open')?'true':'false');}
 function closeMenu(){const n=document.getElementById('mnav');n.classList.remove('open');document.querySelector('.mobile-menu-button')?.setAttribute('aria-expanded','false');}
-function openLogin(){let e=document.getElementById('login');e.classList.remove('hidden');e.classList.add('flex');restoreSession();}
+function openLogin(){let e=document.getElementById('login');e.classList.remove('hidden');e.classList.add('flex');document.getElementById('roleChoices').classList.remove('hidden');['teacherForm','parentForm','teacherRoster','signedIn'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
 function closeLogin(){let e=document.getElementById('login');e.classList.add('hidden');e.classList.remove('flex');}
 function chooseRole(role){document.getElementById('roleChoices').classList.add('hidden');document.getElementById(role+'Form').classList.remove('hidden');}
 function backRoles(){['teacherForm','parentForm','teacherRoster'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('roleChoices').classList.remove('hidden');}
