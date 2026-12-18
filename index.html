@@ -76,12 +76,58 @@
    <p id="loginMsg" class="text-sm text-amber-300 mt-3"></p>
   </div>
   <div id="teacherRoster" class="hidden mt-5">
-   <button class="text-amber-300 text-xs mb-3" onclick="backRoles()">← Geri</button>
-   <h4 class="font-bold text-lg">Şagirdlər və giriş kodları</h4>
-   <p class="muted text-xs mt-1">Kodları ayrı-ayrılıqda və ya hamısını birlikdə köçürə bilərsiniz.</p>
-   <button class="btn gold w-full mt-4" onclick="copyAllCodes()">Bütün kodları kopyala</button>
-   <div id="teacherStudentList" class="mt-4 grid gap-2"></div>
+   <div class="flex items-center justify-between gap-3 flex-wrap">
+    <div><span class="tag">MÜƏLLİM İDARƏETMƏ PANELİ</span><h4 class="font-extrabold text-2xl mt-3">Salam, Nicat müəllim!</h4><p class="muted text-sm mt-1">Tədris platformanızın bütün bölmələrini buradan idarə edin.</p></div>
+    <button class="btn outline" onclick="logout()">Çıxış</button>
+   </div>
+   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
+    <button class="btn gold" onclick="showTeacherTab('students')">Şagirdlər</button>
+    <button class="btn outline" onclick="showTeacherTab('tests')">Sınaqlar</button>
+    <button class="btn outline" onclick="showTeacherTab('tasks')">Tapşırıqlar</button>
+    <button class="btn outline" onclick="showTeacherTab('profile')">Profilim</button>
+   </div>
+   <div id="teacherTab-students" class="mt-5">
+    <div class="flex items-center justify-between gap-2 flex-wrap"><h5 class="font-bold text-lg">Şagirdlərin idarəsi</h5><button class="btn gold" onclick="showStudentEditor()">+ Şagird əlavə et</button></div>
+    <button class="btn outline w-full mt-3" onclick="copyAllCodes()">Bütün şagirdləri və kodları kopyala</button>
+    <div id="studentEditor" class="hidden glass rounded-xl p-4 mt-3">
+     <h6 id="studentEditorTitle" class="font-bold mb-3">Yeni şagird</h6>
+     <input id="newStudentName" class="field mb-2" placeholder="Şagirdin adı və soyadı">
+     <input id="newStudentCode" class="field mb-3" placeholder="Giriş kodu (boş saxlasanız yaradılacaq)">
+     <div class="flex gap-2"><button class="btn gold flex-1" onclick="saveStudent()">Yadda saxla</button><button class="btn outline" onclick="hideStudentEditor()">Ləğv et</button></div>
+     <p id="studentEditorMsg" class="text-xs text-amber-300 mt-2"></p>
+    </div>
+    <div id="teacherStudentList" class="mt-4 grid gap-2"></div>
+   </div>
+   <div id="teacherTab-tests" class="hidden mt-5">
+    <div class="flex items-center justify-between gap-2 flex-wrap"><h5 class="font-bold text-lg">Sınaqlar</h5><button class="btn gold" onclick="showTestEditor()">+ Sınaq əlavə et</button></div>
+    <div id="testEditor" class="hidden glass rounded-xl p-4 mt-3">
+     <input id="testTitle" class="field mb-2" placeholder="Sınağın adı">
+     <input id="testTopic" class="field mb-2" placeholder="Mövzu">
+     <input id="testDate" type="date" class="field mb-3">
+     <div class="flex gap-2"><button class="btn gold flex-1" onclick="saveTest()">Yadda saxla</button><button class="btn outline" onclick="hideTestEditor()">Ləğv et</button></div>
+    </div>
+    <div id="teacherTestList" class="grid gap-2 mt-4"></div>
+   </div>
+   <div id="teacherTab-tasks" class="hidden mt-5">
+    <div class="flex items-center justify-between gap-2 flex-wrap"><h5 class="font-bold text-lg">Tapşırıqlar</h5><button class="btn gold" onclick="showTaskEditor()">+ Tapşırıq əlavə et</button></div>
+    <div id="taskEditor" class="hidden glass rounded-xl p-4 mt-3">
+     <input id="taskTitle" class="field mb-2" placeholder="Tapşırığın adı">
+     <textarea id="taskDescription" class="field mb-2" rows="3" placeholder="Tapşırığın izahı"></textarea>
+     <input id="taskDue" type="date" class="field mb-3">
+     <div class="flex gap-2"><button class="btn gold flex-1" onclick="saveTask()">Yadda saxla</button><button class="btn outline" onclick="hideTaskEditor()">Ləğv et</button></div>
+    </div>
+    <div id="teacherTaskList" class="grid gap-2 mt-4"></div>
+   </div>
+   <div id="teacherTab-profile" class="hidden mt-5">
+    <h5 class="font-bold text-lg mb-3">Müəllim məlumatları</h5>
+    <label class="text-xs muted">Ad və soyad</label><input id="profileName" class="field my-2" placeholder="Nicat Məmmədov">
+    <label class="text-xs muted">Özünüz haqqında</label><textarea id="profileAbout" class="field my-2" rows="4" placeholder="Təcrübəniz, tədris yanaşmanız və nailiyyətləriniz..."></textarea>
+    <label class="text-xs muted">Təcrübə / əlavə məlumat</label><input id="profileExperience" class="field my-2" placeholder="Məsələn: 10 illik təcrübə">
+    <button class="btn gold w-full mt-3" onclick="saveTeacherProfile()">Məlumatları yadda saxla</button>
+    <p id="profileMsg" class="text-xs text-emerald-300 mt-2"></p>
+   </div>
    <p id="copyFeedback" class="text-xs text-emerald-300 mt-3"></p>
+   <p class="muted text-[11px] mt-5">Qeyd: bu idarəetmə məlumatları hazırda yalnız bu brauzerdə yadda saxlanılır. Bütün cihazlarda görünməsi və real şagird kabinetləri üçün server və verilənlər bazası qoşulmalıdır.</p>
   </div>
   <div id="signedIn" class="hidden mt-5">
    <div class="text-emerald-300 font-bold">Giriş edildi</div>
@@ -99,7 +145,7 @@
  </div>
 </div>
 <script>
-const STUDENTS = [
+let STUDENTS = [
  {name:"Yalçın İmanlı",code:"NM-7K4P2Q"},
  {name:"Muradlı Murad",code:"NM-9D6R3W"},
  {name:"Məmmədova Türkan",code:"NM-4H8T5N"},
@@ -107,6 +153,10 @@ const STUDENTS = [
  {name:"Bayramov Hüseyn",code:"NM-6J3P8A"},
  {name:"Allahverdili Əlyar",code:"NM-5Q2V7L"}
 ];
+try { const savedStudents=JSON.parse(localStorage.getItem('educonnect_students')||'null'); if(Array.isArray(savedStudents)) STUDENTS=savedStudents; } catch(e) {}
+let TESTS=[]; let TASKS=[]; let editingStudentIndex=-1;
+try { TESTS=JSON.parse(localStorage.getItem('educonnect_tests')||'[]'); TASKS=JSON.parse(localStorage.getItem('educonnect_tasks')||'[]'); } catch(e) {}
+
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
 window.addEventListener('DOMContentLoaded', function () { openLogin(); });
@@ -133,8 +183,8 @@ function restoreSession(){
  try{const s=JSON.parse(localStorage.getItem('educonnect_session')||'null');if(s?.role==='teacher'){document.getElementById('roleChoices').classList.add('hidden');document.getElementById('teacherForm').classList.add('hidden');document.getElementById('teacherRoster').classList.remove('hidden');renderTeacherRoster();}else if(s?.name){showSignedIn(s.name);}}catch(e){}
 }
 function logout(){localStorage.removeItem('educonnect_session');document.getElementById('signedIn').classList.add('hidden');document.getElementById('teacherRoster').classList.add('hidden');document.getElementById('roleChoices').classList.remove('hidden');document.getElementById('studentCode').value='';document.getElementById('teacherCode').value='';}
-function teacherLogin(){const code=document.getElementById('teacherCode').value.trim();if(code!=='nicat_311'){document.getElementById('teacherMsg').textContent='Müəllim kodu yanlışdır.';return;}localStorage.setItem('educonnect_session',JSON.stringify({name:'Nicat müəllim',role:'teacher'}));document.getElementById('teacherForm').classList.add('hidden');document.getElementById('teacherRoster').classList.remove('hidden');renderTeacherRoster();}
-function renderTeacherRoster(){document.getElementById('teacherStudentList').innerHTML=STUDENTS.map((s,i)=>'<div class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3"><div class="min-w-0 flex-1"><div class="font-semibold text-sm">'+(i+1)+'. '+s.name+'</div><div class="text-amber-300 text-xs mt-1 font-mono">'+s.code+'</div></div><button class="btn outline !px-3 !py-2" onclick="copyOneCode('+i+')">Kopyala</button></div>').join('');}
+function teacherLogin(){const code=document.getElementById('teacherCode').value.trim();if(code!=='nicat_311'){document.getElementById('teacherMsg').textContent='Müəllim kodu yanlışdır.';return;}localStorage.setItem('educonnect_session',JSON.stringify({name:'Nicat müəllim',role:'teacher'}));document.getElementById('teacherForm').classList.add('hidden');document.getElementById('teacherRoster').classList.remove('hidden');renderTeacherRoster();renderTests();renderTasks();loadTeacherProfile();}
+function renderTeacherRoster(){document.getElementById('teacherStudentList').innerHTML=STUDENTS.map((s,i)=>'<div class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3"><div class="min-w-0 flex-1"><div class="font-semibold text-sm">'+(i+1)+'. '+s.name+'</div><div class="text-amber-300 text-xs mt-1 font-mono">'+s.code+'</div></div><button class="btn outline !px-3 !py-2" onclick="copyOneCode('+i+')">Kopyala</button><button class="btn outline !px-3 !py-2" onclick="editStudent('+i+')">Redaktə</button><button class="btn outline !px-3 !py-2" onclick="deleteStudent('+i+')">Sil</button></div>').join('')||'<p class="muted text-sm">Hələ şagird əlavə edilməyib.</p>';}
 async function copyOneCode(i){try{const s=STUDENTS[i];await navigator.clipboard.writeText(s.name+' — '+s.code);document.getElementById('copyFeedback').textContent=s.name+' kodu kopyalandı.';}catch(e){document.getElementById('copyFeedback').textContent='Kopyalama üçün HTTPS lazımdır.';}}
 async function copyAllCodes(){try{await navigator.clipboard.writeText(STUDENTS.map((s,i)=>(i+1)+'. '+s.name+' — '+s.code).join('\n'));document.getElementById('copyFeedback').textContent='Bütün şagird kodları kopyalandı.';}catch(e){document.getElementById('copyFeedback').textContent='Kopyalama üçün HTTPS lazımdır.';}}
 async function enableNotifications(){
@@ -146,5 +196,25 @@ async function installApp(){
  if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}
  else{alert('Brauzerin menyusundan “Install app” və ya “Add to Home Screen” seçin.');}
 }
+function showTeacherTab(tab){['students','tests','tasks','profile'].forEach(t=>document.getElementById('teacherTab-'+t).classList.toggle('hidden',t!==tab));}
+function showStudentEditor(){editingStudentIndex=-1;document.getElementById('studentEditorTitle').textContent='Yeni şagird';document.getElementById('newStudentName').value='';document.getElementById('newStudentCode').value='';document.getElementById('studentEditor').classList.remove('hidden');}
+function hideStudentEditor(){document.getElementById('studentEditor').classList.add('hidden');}
+function editStudent(i){editingStudentIndex=i;document.getElementById('studentEditorTitle').textContent='Şagirdi redaktə et';document.getElementById('newStudentName').value=STUDENTS[i].name;document.getElementById('newStudentCode').value=STUDENTS[i].code;document.getElementById('studentEditor').classList.remove('hidden');}
+function saveStudent(){const name=document.getElementById('newStudentName').value.trim();let code=document.getElementById('newStudentCode').value.trim().toUpperCase();if(!name){document.getElementById('studentEditorMsg').textContent='Şagirdin adını yazın.';return;}if(!code)code='NM-'+Math.random().toString(36).slice(2,8).toUpperCase();if(STUDENTS.some((s,i)=>s.code===code&&i!==editingStudentIndex)){document.getElementById('studentEditorMsg').textContent='Bu kod artıq istifadə olunur.';return;}const student={name,code};if(editingStudentIndex<0)STUDENTS.push(student);else STUDENTS[editingStudentIndex]=student;localStorage.setItem('educonnect_students',JSON.stringify(STUDENTS));renderTeacherRoster();hideStudentEditor();}
+function deleteStudent(i){if(!confirm(STUDENTS[i].name+' silinsin?'))return;STUDENTS.splice(i,1);localStorage.setItem('educonnect_students',JSON.stringify(STUDENTS));renderTeacherRoster();}
+function showTestEditor(){document.getElementById('testEditor').classList.remove('hidden');}
+function hideTestEditor(){document.getElementById('testEditor').classList.add('hidden');}
+function saveTest(){const title=document.getElementById('testTitle').value.trim(),topic=document.getElementById('testTopic').value.trim(),date=document.getElementById('testDate').value;if(!title){alert('Sınağın adını yazın.');return;}TESTS.push({title,topic,date});localStorage.setItem('educonnect_tests',JSON.stringify(TESTS));['testTitle','testTopic','testDate'].forEach(id=>document.getElementById(id).value='');hideTestEditor();renderTests();}
+function renderTests(){document.getElementById('teacherTestList').innerHTML=TESTS.map((t,i)=>'<div class="rounded-xl border border-white/10 bg-white/5 p-3"><b>'+escapeHtml(t.title)+'</b><p class="muted text-xs mt-1">'+escapeHtml(t.topic||'Mövzu qeyd edilməyib')+' · '+escapeHtml(t.date||'Tarix təyin edilməyib')+'</p><button class="btn outline mt-2" onclick="deleteTest('+i+')">Sil</button></div>').join('')||'<p class="muted text-sm">Hələ sınaq əlavə edilməyib.</p>';}
+function deleteTest(i){TESTS.splice(i,1);localStorage.setItem('educonnect_tests',JSON.stringify(TESTS));renderTests();}
+function showTaskEditor(){document.getElementById('taskEditor').classList.remove('hidden');}
+function hideTaskEditor(){document.getElementById('taskEditor').classList.add('hidden');}
+function saveTask(){const title=document.getElementById('taskTitle').value.trim(),description=document.getElementById('taskDescription').value.trim(),due=document.getElementById('taskDue').value;if(!title){alert('Tapşırığın adını yazın.');return;}TASKS.push({title,description,due});localStorage.setItem('educonnect_tasks',JSON.stringify(TASKS));['taskTitle','taskDescription','taskDue'].forEach(id=>document.getElementById(id).value='');hideTaskEditor();renderTasks();}
+function renderTasks(){document.getElementById('teacherTaskList').innerHTML=TASKS.map((t,i)=>'<div class="rounded-xl border border-white/10 bg-white/5 p-3"><b>'+escapeHtml(t.title)+'</b><p class="muted text-sm mt-1">'+escapeHtml(t.description||'')+'</p><p class="muted text-xs mt-1">Son tarix: '+escapeHtml(t.due||'Təyin edilməyib')+'</p><button class="btn outline mt-2" onclick="deleteTask('+i+')">Sil</button></div>').join('')||'<p class="muted text-sm">Hələ tapşırıq əlavə edilməyib.</p>';}
+function deleteTask(i){TASKS.splice(i,1);localStorage.setItem('educonnect_tasks',JSON.stringify(TASKS));renderTasks();}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loadTeacherProfile(){let p={name:'Nicat Məmmədov',about:'',experience:''};try{p={...p,...JSON.parse(localStorage.getItem('educonnect_profile')||'{}')};}catch(e){}document.getElementById('profileName').value=p.name;document.getElementById('profileAbout').value=p.about;document.getElementById('profileExperience').value=p.experience;}
+function saveTeacherProfile(){const p={name:document.getElementById('profileName').value.trim(),about:document.getElementById('profileAbout').value.trim(),experience:document.getElementById('profileExperience').value.trim()};localStorage.setItem('educonnect_profile',JSON.stringify(p));document.getElementById('profileMsg').textContent='Məlumatlar bu brauzerdə yadda saxlanıldı.';}
+
 </script>
 </body></html>
