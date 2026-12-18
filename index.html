@@ -43,10 +43,89 @@
 <section id="elaqe" class="section max-w-7xl mx-auto"><div class="glass rounded-3xl p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center"><div><span class="tag">ƏLAQƏ</span><h2 class="text-4xl font-black mt-5">Sualınız var?</h2><p class="muted mt-4 leading-7">Dərslər və hazırlıq prosesi barədə məlumat almaq üçün Nicat müəllimlə WhatsApp vasitəsilə əlaqə saxlayın.</p></div><div class="flex flex-col gap-3"><a class="btn bg-[#128c70] text-white text-center" href="https://wa.me/994554875631?text=Salam%20Nicat%20m%C3%BC%C9%99llim%2C%20d%C9%99rsl%C9%99r%20bar%C9%99d%C9%99%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank">WhatsApp ilə yazın · +994 55 487 56 31</a><button class="btn outline" onclick="openLogin()">Şagird / valideyn kabineti</button></div></div></section>
 </main>
 <footer class="border-t border-white/10 py-8 text-center muted text-xs">© 2026 Nicat Məmmədov · EduConnect · İlkin baxış versiyası</footer>
-<div id="login" class="fixed inset-0 z-[80] bg-black/75 hidden items-center justify-center p-4"><div class="glass rounded-2xl p-7 w-full max-w-md relative"><button class="absolute right-5 top-4 text-2xl" onclick="closeLogin()">×</button><span class="tag">ŞAGİRD / VALİDEYN</span><h3 class="text-2xl font-extrabold mt-5">Kabinetə giriş</h3><p class="muted text-sm mt-2">Sizə verilmiş unikal şagird kodunu daxil edin.</p><input id="studentCode" class="field mt-6" placeholder="Şagird kodu"><button class="btn gold w-full mt-4" onclick="demoLogin()">Daxil ol</button><p id="loginMsg" class="text-sm text-amber-300 mt-4"></p><p class="muted text-xs mt-5">Bu, hazırda yalnız interfeys baxışıdır. Real kod yoxlanışı və şəxsi kabinet backend qurulandan sonra aktiv olacaq.</p></div></div>
+<!-- EduConnect giriş pəncərəsi -->
+<div id="login" class="fixed inset-0 z-[80] bg-black/80 hidden items-center justify-center p-4">
+ <div class="glass rounded-2xl p-7 w-full max-w-md relative">
+  <button class="absolute right-5 top-4 text-2xl" onclick="closeLogin()">×</button>
+  <span class="tag">EDUCONNECT KABİNETİ</span>
+  <h3 class="text-2xl font-extrabold mt-5">Xoş gəlmisiniz</h3>
+  <p class="muted text-sm mt-2">Daxil olmaq üçün hesab növünü seçin.</p>
+  <div id="roleChoices" class="grid grid-cols-2 gap-3 mt-6">
+   <button class="btn gold" onclick="chooseRole('teacher')">Müəllim girişi</button>
+   <button class="btn outline" onclick="chooseRole('parent')">Valideyn girişi</button>
+  </div>
+  <div id="teacherForm" class="hidden mt-5">
+   <button class="text-amber-300 text-xs mb-3" onclick="backRoles()">← Geri</button>
+   <h4 class="font-bold mb-2">Müəllim hesabı</h4>
+   <input class="field mb-3" placeholder="İstifadəçi adı">
+   <input class="field" type="password" placeholder="Şifrə">
+   <button class="btn gold w-full mt-4" onclick="teacherPending()">Daxil ol</button>
+   <p id="teacherMsg" class="text-sm text-amber-300 mt-3"></p>
+  </div>
+  <div id="parentForm" class="hidden mt-5">
+   <button class="text-amber-300 text-xs mb-3" onclick="backRoles()">← Geri</button>
+   <h4 class="font-bold mb-2">Valideyn kabineti</h4>
+   <p class="muted text-sm mb-3">Şagirdə verilmiş unikal kodu daxil edin.</p>
+   <input id="studentCode" class="field" placeholder="Məsələn: NM-7K4P2Q">
+   <button class="btn gold w-full mt-4" onclick="parentLogin()">Daxil ol</button>
+   <p id="loginMsg" class="text-sm text-amber-300 mt-3"></p>
+  </div>
+  <div id="signedIn" class="hidden mt-5">
+   <div class="text-emerald-300 font-bold">Giriş edildi</div>
+   <div id="welcomeName" class="text-xl font-extrabold mt-2"></div>
+   <p class="muted text-sm mt-2">Hesabınız bu brauzerdə yadda saxlanacaq.</p>
+   <div class="grid gap-3 mt-5">
+    <button class="btn outline" onclick="enableNotifications()">🔔 Bildirişlərə icazə ver</button>
+    <button class="btn outline" onclick="installApp()">📲 Proqramı yüklə</button>
+   </div>
+   <p class="muted text-xs mt-3">Bildirişlər üçün icazə verin. Proqramı telefonun/kompüterin əsas ekranına əlavə edin ki, EduConnect-ə daha rahat daxil olasınız.</p>
+   <button class="btn gold w-full mt-4" onclick="closeLogin()">Kabinetə davam et</button>
+   <button class="text-xs text-slate-400 mt-4" onclick="logout()">Hesabdan çıx</button>
+  </div>
+  <p class="muted text-[11px] mt-6">Qeyd: bu mərhələ ilkin interfeys və sınaq girişidir. Real təhlükəsiz giriş, şəxsi kabinet məlumatları və cihazlararası yadda qalma server sistemi qoşulduqdan sonra aktiv olacaq.</p>
+ </div>
+</div>
 <script>
-function openLogin(){let e=document.getElementById('login');e.classList.remove('hidden');e.classList.add('flex');document.getElementById('studentCode').focus()}
-function closeLogin(){let e=document.getElementById('login');e.classList.add('hidden');e.classList.remove('flex')}
-function demoLogin(){document.getElementById('loginMsg').textContent='Giriş sistemi növbəti mərhələdə serverə qoşulacaq. Bu baxış versiyasında kod təsdiqlənmir.'}
+const STUDENTS = [
+ {name:"Yalçın İmanlı",code:"NM-7K4P2Q"},
+ {name:"Muradlı Murad",code:"NM-9D6R3W"},
+ {name:"Məmmədova Türkan",code:"NM-4H8T5N"},
+ {name:"Seyfəddinli Emil",code:"NM-2F7M9C"},
+ {name:"Bayramov Hüseyn",code:"NM-6J3P8A"},
+ {name:"Allahverdili Əlyar",code:"NM-5Q2V7L"}
+];
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+function openLogin(){let e=document.getElementById('login');e.classList.remove('hidden');e.classList.add('flex');restoreSession();}
+function closeLogin(){let e=document.getElementById('login');e.classList.add('hidden');e.classList.remove('flex');}
+function chooseRole(role){document.getElementById('roleChoices').classList.add('hidden');document.getElementById(role+'Form').classList.remove('hidden');}
+function backRoles(){['teacherForm','parentForm'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('roleChoices').classList.remove('hidden');}
+function parentLogin(){
+ const code=document.getElementById('studentCode').value.trim().toUpperCase();
+ const student=STUDENTS.find(s=>s.code===code);
+ if(!student){document.getElementById('loginMsg').textContent='Kod tapılmadı. Müəllimdən aldığınız kodu yoxlayın.';return;}
+ localStorage.setItem('educonnect_session',JSON.stringify({name:student.name,role:'parent'}));
+ showSignedIn(student.name);
+}
+function showSignedIn(name){
+ document.getElementById('roleChoices').classList.add('hidden');
+ ['teacherForm','parentForm'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+ document.getElementById('signedIn').classList.remove('hidden');
+ document.getElementById('welcomeName').textContent=name;
+}
+function restoreSession(){
+ try{const s=JSON.parse(localStorage.getItem('educonnect_session')||'null');if(s?.name)showSignedIn(s.name);}catch(e){}
+}
+function logout(){localStorage.removeItem('educonnect_session');document.getElementById('signedIn').classList.add('hidden');document.getElementById('roleChoices').classList.remove('hidden');document.getElementById('studentCode').value='';}
+function teacherPending(){document.getElementById('teacherMsg').textContent='Müəllim hesabı üçün təhlükəsiz giriş məlumatları serverdə qurulmalıdır.';}
+async function enableNotifications(){
+ if(!('Notification' in window)){alert('Bu brauzer bildirişləri dəstəkləmir.');return;}
+ const permission=await Notification.requestPermission();
+ alert(permission==='granted'?'Bildiriş icazəsi aktiv edildi.':'Bildiriş icazəsi verilmədi. Brauzer ayarlarından dəyişə bilərsiniz.');
+}
+async function installApp(){
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}
+ else{alert('Brauzerin menyusundan “Install app” və ya “Add to Home Screen” seçin.');}
+}
 </script>
 </body></html>
