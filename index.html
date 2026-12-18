@@ -109,6 +109,7 @@ const STUDENTS = [
 ];
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+window.addEventListener('DOMContentLoaded', function () { if (!localStorage.getItem('educonnect_session')) { openLogin(); } });
 function toggleMenu(btn){const n=document.getElementById('mnav');n.classList.toggle('open');btn.setAttribute('aria-expanded',n.classList.contains('open')?'true':'false');}
 function closeMenu(){const n=document.getElementById('mnav');n.classList.remove('open');document.querySelector('.mobile-menu-button')?.setAttribute('aria-expanded','false');}
 function openLogin(){let e=document.getElementById('login');e.classList.remove('hidden');e.classList.add('flex');restoreSession();}
