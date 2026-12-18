@@ -70,6 +70,14 @@
    <button class="btn gold w-full mt-4" onclick="parentLogin()">Daxil ol</button>
    <p id="loginMsg" class="text-sm text-amber-300 mt-3"></p>
   </div>
+  <div id="teacherRoster" class="hidden mt-5">
+   <button class="text-amber-300 text-xs mb-3" onclick="backRoles()">← Geri</button>
+   <h4 class="font-bold text-lg">Şagirdlər və giriş kodları</h4>
+   <p class="muted text-xs mt-1">Kodları ayrı-ayrılıqda və ya hamısını birlikdə köçürə bilərsiniz.</p>
+   <button class="btn gold w-full mt-4" onclick="copyAllCodes()">Bütün kodları kopyala</button>
+   <div id="teacherStudentList" class="mt-4 grid gap-2"></div>
+   <p id="copyFeedback" class="text-xs text-emerald-300 mt-3"></p>
+  </div>
   <div id="signedIn" class="hidden mt-5">
    <div class="text-emerald-300 font-bold">Giriş edildi</div>
    <div id="welcomeName" class="text-xl font-extrabold mt-2"></div>
@@ -99,7 +107,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 function openLogin(){let e=document.getElementById('login');e.classList.remove('hidden');e.classList.add('flex');restoreSession();}
 function closeLogin(){let e=document.getElementById('login');e.classList.add('hidden');e.classList.remove('flex');}
 function chooseRole(role){document.getElementById('roleChoices').classList.add('hidden');document.getElementById(role+'Form').classList.remove('hidden');}
-function backRoles(){['teacherForm','parentForm'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('roleChoices').classList.remove('hidden');}
+function backRoles(){['teacherForm','parentForm','teacherRoster'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('roleChoices').classList.remove('hidden');}
 function parentLogin(){
  const code=document.getElementById('studentCode').value.trim().toUpperCase();
  const student=STUDENTS.find(s=>s.code===code);
@@ -117,7 +125,10 @@ function restoreSession(){
  try{const s=JSON.parse(localStorage.getItem('educonnect_session')||'null');if(s?.name)showSignedIn(s.name);}catch(e){}
 }
 function logout(){localStorage.removeItem('educonnect_session');document.getElementById('signedIn').classList.add('hidden');document.getElementById('roleChoices').classList.remove('hidden');document.getElementById('studentCode').value='';}
-function teacherPending(){document.getElementById('teacherMsg').textContent='Müəllim hesabı üçün təhlükəsiz giriş məlumatları serverdə qurulmalıdır.';}
+function teacherPending(){document.getElementById('teacherForm').classList.add('hidden');document.getElementById('teacherRoster').classList.remove('hidden');renderTeacherRoster();}
+function renderTeacherRoster(){document.getElementById('teacherStudentList').innerHTML=STUDENTS.map((s,i)=>'<div class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3"><div class="min-w-0 flex-1"><div class="font-semibold text-sm">'+(i+1)+'. '+s.name+'</div><div class="text-amber-300 text-xs mt-1 font-mono">'+s.code+'</div></div><button class="btn outline !px-3 !py-2" onclick="copyOneCode('+i+')">Kopyala</button></div>').join('');}
+async function copyOneCode(i){try{const s=STUDENTS[i];await navigator.clipboard.writeText(s.name+' — '+s.code);document.getElementById('copyFeedback').textContent=s.name+' kodu kopyalandı.';}catch(e){document.getElementById('copyFeedback').textContent='Kopyalama üçün HTTPS lazımdır.';}}
+async function copyAllCodes(){try{await navigator.clipboard.writeText(STUDENTS.map((s,i)=>(i+1)+'. '+s.name+' — '+s.code).join('\n'));document.getElementById('copyFeedback').textContent='Bütün şagird kodları kopyalandı.';}catch(e){document.getElementById('copyFeedback').textContent='Kopyalama üçün HTTPS lazımdır.';}}
 async function enableNotifications(){
  if(!('Notification' in window)){alert('Bu brauzer bildirişləri dəstəkləmir.');return;}
  const permission=await Notification.requestPermission();
