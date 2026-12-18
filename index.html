@@ -129,7 +129,7 @@ function showSignedIn(name){
  document.getElementById('welcomeName').textContent=name;
 }
 function restoreSession(){
- try{const s=JSON.parse(localStorage.getItem('educonnect_session')||'null');if(s?.name)showSignedIn(s.name);}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('educonnect_session')||'null');if(s?.role==='teacher'){document.getElementById('roleChoices').classList.add('hidden');document.getElementById('teacherForm').classList.add('hidden');document.getElementById('teacherRoster').classList.remove('hidden');renderTeacherRoster();}else if(s?.name){showSignedIn(s.name);}}catch(e){}
 }
 function logout(){localStorage.removeItem('educonnect_session');document.getElementById('signedIn').classList.add('hidden');document.getElementById('teacherRoster').classList.add('hidden');document.getElementById('roleChoices').classList.remove('hidden');document.getElementById('studentCode').value='';document.getElementById('teacherCode').value='';}
 function teacherLogin(){const code=document.getElementById('teacherCode').value.trim();if(code!=='nicat_311'){document.getElementById('teacherMsg').textContent='Müəllim kodu yanlışdır.';return;}localStorage.setItem('educonnect_session',JSON.stringify({name:'Nicat müəllim',role:'teacher'}));document.getElementById('teacherForm').classList.add('hidden');document.getElementById('teacherRoster').classList.remove('hidden');renderTeacherRoster();}
