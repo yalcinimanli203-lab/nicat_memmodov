@@ -2,6 +2,10 @@ name = "nicat-memmedov"
 main = "worker.js"
 compatibility_date = "2026-12-30"
 
+[assets]
+directory = "."
+binding = "ASSETS"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "educonnect-db"
