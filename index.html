@@ -11,11 +11,11 @@ function renderDashboard(){
  document.getElementById('dashAverage').textContent=avg===null?'—':avg+'%';
  document.getElementById('dashTests').textContent=TESTS.length;
  document.getElementById('dashRecords').textContent=RESULTS.length;
- const top=[...STUDENTS].sort((a,b)=>(Number(b.weeklyScore)||0)-(Number(a.weeklyScore)||0)).slice(0,5);
- const low=[...STUDENTS].sort((a,b)=>(Number(a.score)||0)-(Number(b.score)||0)).slice(0,5);
+ const top=[...STUDENTS].filter(s=>s.weeklyScore!==undefined&&s.weeklyScore!==null&&s.weeklyScore!=='').sort((a,b)=>(Number(b.weeklyScore)||0)-(Number(a.weeklyScore)||0)).slice(0,5);
+ const low=[...STUDENTS].filter(s=>s.score!==undefined&&s.score!==null&&s.score!=='').sort((a,b)=>(Number(a.score)||0)-(Number(b.score)||0)).slice(0,5);
  const row=(s,i,red=false)=>'<div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full '+(red?'bg-rose-50 text-rose-600':'bg-blue-50 text-blue-700')+' grid place-items-center text-xs font-extrabold">'+(i+1)+'</div><div class="flex-1 min-w-0"><div class="text-xs font-bold text-slate-700 truncate">'+escapeHtml(s.name)+'</div><div class="teacher-progress mt-1"><span style="width:'+Math.max(0,Math.min(100,Number(red?s.score:s.weeklyScore)||0))+'%;background:'+(red?'#f43f5e':'#3b82f6')+'"></span></div></div><b class="text-xs '+(red?'text-rose-600':'text-blue-700')+'">'+Number(red?s.score:s.weeklyScore||0)+'%</b></div>';
- document.getElementById('dashTopStudents').innerHTML=top.length?top.map((s,i)=>row(s,i)).join(''):'<p class="text-xs teacher-muted">Şagird əlavə etdikdən sonra həftəlik balları daxil edin.</p>';
- document.getElementById('dashAtRisk').innerHTML=low.length?low.map((s,i)=>row(s,i,true)).join(''):'<p class="text-xs teacher-muted">Hələ şagird yoxdur.</p>';
+ document.getElementById('dashTopStudents').innerHTML=top.length?top.map((s,i)=>row(s,i)).join(''):'<p class="text-xs teacher-muted">Həftəlik nəticə daxil ediləndən sonra siyahı avtomatik formalaşacaq.</p>';
+ document.getElementById('dashAtRisk').innerHTML=low.length?low.map((s,i)=>row(s,i,true)).join(''):'<p class="text-xs teacher-muted">Qiymətləndirilmiş şagird yoxdur. İlk sınaq nəticələrini daxil edin.</p>';
  const recent=[...RESULTS].slice(-4).reverse();document.getElementById('dashRecent').innerHTML=recent.length?recent.map(r=>'<div class="py-2 border-b border-slate-100 flex justify-between gap-3"><span>'+escapeHtml(r.studentName)+' · '+escapeHtml(r.test)+'</span><b>'+r.score+'/'+r.max+'</b></div>').join(''):'Hələ nəticə daxil edilməyib.';
 }
 function populateStudentSelects(){['resultStudent','noteStudent'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=STUDENTS.map((s,i)=>'<option value="'+i+'">'+escapeHtml(s.name)+'</option>').join('')||'<option value="">Əvvəl şagird əlavə edin</option>';if(old)el.value=old;});}
