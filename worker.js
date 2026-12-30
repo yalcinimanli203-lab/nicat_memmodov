@@ -51,7 +51,7 @@ export default {
    }
    if(path==="/api/public"&&request.method==="GET"){
     const s=await readState(env);
-    const results=s.results||[];const average=results.length?results.reduce((sum,r)=>sum+(Number(r.maxScore)>0?100*Number(r.score)/Number(r.maxScore):0),0)/results.length:null;return json({lessons:(s.lessons||[]).filter(x=>x.active!==false),tests:s.tests||[],content:s.content||{},profile:s.profile||{},stats:{students:(s.students||[]).length,tests:(s.tests||[]).length,average}});
+    const results=s.results||[];const average=results.length?results.reduce((sum,r)=>sum+(Number(r.maxScore)>0?100*Number(r.score)/Number(r.maxScore):0),0)/results.length:null;return json({lessons:(s.lessons||[]).filter(x=>x.active!==false),tests:s.tests||[],content:s.content||{},profile:s.profile||{},stats:{students:(s.students||[]).length,tests:new Set([...(s.tests||[]).map(t=>t.title||t.name||""),...results.map(r=>r.testName||"")].filter(Boolean)).size,average}});
    }
    if(path==="/api/parent/login"&&request.method==="POST"){
     const body=await request.json(), code=String(body.code||"").trim().toUpperCase();
