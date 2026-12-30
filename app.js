@@ -8,7 +8,7 @@ if(STUDENTS.length===0&&!localStorage.getItem("educonnect_seed_migrated")){STUDE
 const persist=async()=>{["students","tests","results","notes","tasks","custom_sections"].forEach((k,i)=>write("educonnect_"+k,[STUDENTS,TESTS,RESULTS,NOTES,TASKS,CUSTOM_SECTIONS][i]));write("educonnect_lessons",lessons);if(!token)return;try{const body={students:STUDENTS,tests:TESTS,results:RESULTS,notes:NOTES,tasks:TASKS,lessons,customSections:CUSTOM_SECTIONS,content:read("educonnect_site_content",{}),profile:read("educonnect_profile",{})};const r=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body)});if(!r.ok)throw Error("HTTP "+r.status)}catch(e){console.error(e);}};
 const percent=r=>Number(r.maxScore)>0?100*Number(r.score)/Number(r.maxScore):0;
 window.renderDashboard=function(){
-$("dashStudentCount").textContent=STUDENTS.length;$("dashTests").textContent=TESTS.length;$("dashRecords").textContent=RESULTS.length;
+$("dashStudentCount").textContent=STUDENTS.length;$("dashTests").textContent=new Set([...TESTS.map(t=>t.title||t.name||""),...RESULTS.map(r=>r.testName||"")].filter(Boolean)).size;$("dashRecords").textContent=RESULTS.length;
 $("dashAverage").textContent=RESULTS.length?(RESULTS.reduce((a,r)=>a+percent(r),0)/RESULTS.length).toFixed(1)+"%":"—";
 const week=Date.now()-604800000;
 const top=STUDENTS.map(s=>{const rs=RESULTS.filter(r=>r.studentCode===s.code&&r.date&&new Date(r.date+"T23:59:59").getTime()>=week);return {s,rs,avg:rs.length?rs.reduce((a,r)=>a+percent(r),0)/rs.length:0}}).filter(x=>x.rs.length).sort((a,b)=>b.avg-a.avg).slice(0,5);
