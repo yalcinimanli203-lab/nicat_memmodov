@@ -9,5 +9,5 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "educonnect-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "5544ee78-af99-465a-9d65-d5db72b6f5eb"
 migrations_dir = "migrations"
