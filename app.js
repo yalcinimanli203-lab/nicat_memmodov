@@ -44,4 +44,26 @@ window.addCustomSection=function(){const title=$("customSectionTitle").value.tri
 window.deleteCustomSection=function(id){CUSTOM_SECTIONS=CUSTOM_SECTIONS.filter(x=>x.id!==id);persist();renderCustomSections()};
 window.parentLogin=async function(){const code=$("studentCode").value.trim().toUpperCase();try{const r=await fetch("/api/parent/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});if(r.ok){const d=await r.json();localStorage.setItem("educonnect_session",JSON.stringify({name:d.student.name,role:"parent",code:d.student.code}));$("roleChoices").classList.add("hidden");$("parentForm").classList.add("hidden");$("signedIn").classList.remove("hidden");$("welcomeName").textContent=d.student.name;const host=$("parentLessons");if(host)host.innerHTML=(d.lessons||[]).length?d.lessons.map(l=>'<div class="rounded-xl border border-white/10 p-3"><b>'+esc(l.title)+'</b><p class="muted text-xs mt-1">'+esc(l.date)+' · '+esc(l.time)+'</p><a class="text-amber-300 underline text-sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Google Meet-ə qoşul</a></div>').join(""):"<p class='muted text-sm'>Hazırda aktiv onlayn dərs yoxdur.</p>";return}}catch(e){console.warn(e)}const st=STUDENTS.find(x=>x.code===code);if(!st){$("loginMsg").textContent="Kod tapılmadı. Müəllimdən aldığınız kodu yoxlayın.";return}localStorage.setItem("educonnect_session",JSON.stringify({name:st.name,role:"parent",code:st.code}));showSignedIn(st.name);const host=$("parentLessons");if(host)host.innerHTML=lessons.filter(x=>x.active!==false).map(l=>'<div class="rounded-xl border border-white/10 p-3"><b>'+esc(l.title)+'</b><p class="muted text-xs mt-1">'+esc(l.date)+' · '+esc(l.time)+'</p><a class="text-amber-300 underline text-sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Google Meet-ə qoşul</a></div>').join("")||"<p class='muted text-sm'>Hazırda aktiv onlayn dərs yoxdur.</p>"};
 window.addEventListener("DOMContentLoaded",async()=>{renderPublicLessons();window.lucide?.createIcons();if(!token)return;try{const q=await fetch("/api/state",{headers:{Authorization:"Bearer "+token}});if(!q.ok)throw Error("Session expired");const x=await q.json();STUDENTS=Array.isArray(x.students)?x.students:seed;TESTS=Array.isArray(x.tests)?x.tests:[];RESULTS=Array.isArray(x.results)?x.results:[];NOTES=Array.isArray(x.notes)?x.notes:[];TASKS=Array.isArray(x.tasks)?x.tasks:[];lessons=Array.isArray(x.lessons)?x.lessons:[];window.LESSONS=lessons;CUSTOM_SECTIONS=Array.isArray(x.customSections)?x.customSections:[];write("educonnect_site_content",x.content||{});write("educonnect_profile",x.profile||{});localStorage.setItem("educonnect_session",JSON.stringify({name:"Nicat müəllim",role:"teacher"}));const roster=$("teacherRoster");document.body.appendChild(roster);document.body.classList.add("teacher-mode");$("login").classList.add("hidden");roster.classList.remove("hidden");showTeacherTab("dashboard");renderTeacherRoster();renderTasks();loadTeacherProfile();loadSiteContent();renderCustomSections();populateStudentSelects();renderResults();renderNotes();renderLessons();renderDashboard();setSyncStatus("Server məlumatları yükləndi.",true);window.lucide?.createIcons()}catch(e){console.warn("Teacher session restore:",e);token="";localStorage.removeItem("educonnect_teacher_token");localStorage.removeItem("educonnect_session")}});
+
+window.addEventListener("DOMContentLoaded",async()=>{
+ try{
+  const session=JSON.parse(localStorage.getItem("educonnect_session")||"null");
+  if(!session||session.role!=="parent"||!session.code)return;
+  const login=$("login"),roles=$("roleChoices"),signed=$("signedIn");
+  login.classList.remove("hidden");login.classList.add("flex");
+  roles.classList.add("hidden");$("teacherForm").classList.add("hidden");$("parentForm").classList.add("hidden");
+  signed.classList.remove("hidden");$("welcomeName").textContent=session.name||"Valideyn kabineti";
+  const host=$("parentLessons");
+  const response=await fetch("/api/parent/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:session.code}),cache:"no-store"});
+  if(response.ok){
+   const data=await response.json();
+   localStorage.setItem("educonnect_session",JSON.stringify({name:data.student.name,role:"parent",code:data.student.code}));
+   $("welcomeName").textContent=data.student.name;
+   if(host)host.innerHTML=(data.lessons||[]).length?data.lessons.map(l=>'<div class="rounded-xl border border-white/10 p-3"><b>'+esc(l.title)+'</b><p class="muted text-xs mt-1">'+esc(l.date)+' · '+esc(l.time)+'</p><a class="text-amber-300 underline text-sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Google Meet-ə qoşul</a></div>').join(""):"<p class='muted text-sm'>Hazırda aktiv onlayn dərs yoxdur.</p>";
+  }else{
+   if(host)host.innerHTML="<p class='muted text-sm'>Məlumatları yükləmək mümkün olmadı. İnternet bağlantısını yoxlayıb səhifəni yeniləyin.</p>";
+  }
+ }catch(error){console.warn("Parent session restore:",error)}
+});
+
 })();
