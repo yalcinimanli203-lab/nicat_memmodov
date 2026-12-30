@@ -25,7 +25,7 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN secret"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
-          verify=$(curl -sS -w '\\n%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          verify=$(curl -sS -w '\n%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
           verify_code=$(printf '%s' "$verify" | tail -n 1)
           if [ "$verify_code" != "200" ]; then
             echo "Cloudflare API token is invalid, expired, or not the token value (HTTP $verify_code). Create a new token and replace CLOUDFLARE_API_TOKEN."
