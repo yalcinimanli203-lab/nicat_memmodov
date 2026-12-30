@@ -1,4 +1,4 @@
-name = "nicat-memmedov"
+name = "nicat-memmodov"
 main = "worker.js"
 compatibility_date = "2026-12-30"
 
