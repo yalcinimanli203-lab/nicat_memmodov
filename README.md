@@ -27,3 +27,5 @@ Bu mərhələdə müəllim panelinin məlumatları localStorage vasitəsilə hə
 ## Cloudflare Pages
 
 GitHub inteqrasiyası aktivdirsə, main branch-ə göndərilən dəyişikliklər avtomatik deploy oluna bilər. Build command: exit 0; build output directory: /.
+
+<!-- deployment-check -->
