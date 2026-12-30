@@ -59,7 +59,7 @@ export default {
     if(!student) return json({error:"Şagird kodu tapılmadı."},401);
     return json({student,results:(s.results||[]).filter(x=>x.studentCode===student.code),notes:(s.notes||[]).filter(x=>x.studentCode===student.code),tasks:s.tasks||[],lessons:(s.lessons||[]).filter(x=>x.active!==false)});
    }
-   return json({error:"Tapılmadı."},404);
+   return env.ASSETS ? env.ASSETS.fetch(request) : json({error:"Tapılmadı."},404);
   }catch(e){return json({error:"Server xətası.",detail:String(e&&e.message||e)},500);}
  }
 };
