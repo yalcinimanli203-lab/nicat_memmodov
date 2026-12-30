@@ -1,0 +1,10 @@
+# Keep repository and server-side files out of public static assets.
+.git/
+.github/
+.wrangler/
+migrations/
+worker.js
+wrangler.toml
+README.md
+CLOUDFLARE_SETUP.md
+.assetsignore
