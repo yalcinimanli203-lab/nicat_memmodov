@@ -1,33 +1,29 @@
 # Cloudflare deployment and D1 setup
 
-This repository now contains a D1-backed Worker API and static assets configuration.
+## Repository contents
+- Cloudflare Worker API: `worker.js`
+- D1 schema and initial six students: `migrations/0001_initial.sql`
+- Static assets and GitHub Actions deployment workflow
 
-## One-time Cloudflare setup
+## Required GitHub Actions secrets
+In **Settings → Secrets and variables → Actions → New repository secret**, add:
 
-1. In Cloudflare Dashboard, open **Storage & databases → D1 SQL Database** and create a database named **educonnect-db**.
-2. Open the database's **Console** and run the full SQL from `migrations/0001_initial.sql`.
-3. Copy the database UUID and replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` in `wrangler.toml`.
-4. Create a Cloudflare API token with Workers Scripts:Edit, Workers Builds:Read, and D1:Edit permissions for the account.
-5. In GitHub repository **Settings → Secrets and variables → Actions**, add:
-   - `CLOUDFLARE_API_TOKEN`
-   - `CLOUDFLARE_ACCOUNT_ID`
-   - `TEACHER_PASSWORD` (choose a new strong password; do not reuse the old browser-side code)
-   - `AUTH_SECRET` (long random secret, at least 32 characters)
-6. In the Cloudflare dashboard, open the Worker **nicat-memmedov** and confirm the `workers.dev` subdomain is enabled if you want that URL.
+1. `D1_DATABASE_ID` — UUID from the D1 database details page.
+2. `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID.
+3. `CLOUDFLARE_API_TOKEN` — token with Workers Scripts:Edit and D1:Edit permissions.
+4. `TEACHER_PASSWORD` — a new strong teacher password.
+5. `AUTH_SECRET` — a random secret of at least 32 characters.
 
-## Automatic deployment
+The workflow inserts `D1_DATABASE_ID` into `wrangler.toml` at deployment time; the UUID is not committed to source control.
 
-After the secrets and D1 UUID are configured, pushes to `main` run the GitHub Actions workflow. It applies D1 migrations remotely and deploys `worker.js` with the static site assets.
+## Deploy
+After all five secrets are configured, open **Actions → Deploy EduConnect Worker → Run workflow**, or push a commit to `main`. The workflow applies the D1 migration and deploys the Worker with static assets.
 
-## API behavior
+## Verify
+- `/api/health` should return `{"ok":true,"database":true}`.
+- `/api/public` should return active lessons and public statistics.
 
-- `POST /api/login/teacher`: checks the teacher password stored as a Cloudflare secret and returns a signed 12-hour session token.
-- `GET/PUT /api/state`: teacher-only read/write of the shared state in D1.
-- `GET /api/public`: exposes only public lesson links and aggregate public statistics.
-- `POST /api/parent/login`: validates the student's access code and returns that student's results and notes plus active lesson links.
+## Important
+Creating a D1 database in the dashboard does not connect it automatically. The account ID, API token, database UUID, teacher password and signing secret must be configured as GitHub Actions secrets by the account owner. Never share API tokens or passwords in chat.
 
-## Important limitations
-
-- D1 and Cloudflare secrets cannot be provisioned from this repository alone. The one-time Cloudflare database creation and GitHub Actions secrets above require an account owner action.
-- Browser push notifications and automatic WhatsApp messages are not enabled by this release. The site can display shared lesson links after D1 is connected.
-- Student access codes are bearer credentials. Share them only with the relevant family.
+Browser-local data is retained as a local cache. Server persistence becomes active only after successful Worker deployment and authentication. Browser push notifications and WhatsApp automation are not included.
