@@ -94,6 +94,7 @@ body.teacher-mode>header,body.teacher-mode>main,body.teacher-mode>footer,body.te
 .teacher-page-title{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--text-primary)}
 @media(max-width:850px){.teacher-main{padding:20px 14px 100px}.teacher-sidebar{display:none}.teacher-mobile-nav{background:var(--sidebar-bg)}.teacher-mobile-nav svg{width:16px;height:16px}}
 </style>
+<script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 <header class="sticky top-0 z-50 border-b border-white/10 bg-[#07101f]/90 backdrop-blur-xl">
@@ -165,17 +166,16 @@ body.teacher-mode>header,body.teacher-mode>main,body.teacher-mode>footer,body.te
     <aside class="teacher-sidebar">
      <div class="teacher-brand"><div class="teacher-brand-mark">NM</div><div><div class="font-extrabold text-sm">EduConnect</div><div class="text-[10px] text-blue-200 mt-1">MÜƏLLİM PANELİ</div></div></div>
      <div class="text-[10px] font-extrabold tracking-widest text-slate-400 px-3 mt-2 mb-1">İDARƏETMƏ</div>
-     <button class="teacher-nav active" data-tab="dashboard" onclick="showTeacherTab('dashboard')">▦ <span>İcmal və statistika</span></button>
-     <button class="teacher-nav" data-tab="students" onclick="showTeacherTab('students')">♙ <span>Şagirdlər</span></button>
-     <button class="teacher-nav" data-tab="results" onclick="showTeacherTab('results')">▤ <span>Sınaq nəticələri</span></button>
-     <button class="teacher-nav" data-tab="notes" onclick="showTeacherTab('notes')">✎ <span>Qeydlər və xəbərdarlıqlar</span></button>
-     <button class="teacher-nav" data-tab="tasks" onclick="showTeacherTab('tasks')">☷ <span>Tapşırıqlar</span></button>
-     <button class="teacher-nav" data-tab="content" onclick="showTeacherTab('content')">▧ <span>Saytın məzmunu</span></button>
-     <button class="teacher-nav" data-tab="profile" onclick="showTeacherTab('profile')">◎ <span>Müəllim profili</span></button>
-     <div class="mt-auto pt-5 border-t border-white/10"><div class="text-xs font-bold">Nicat Məmmədov</div><div class="text-[10px] text-slate-400 mt-1">Müəllim hesabı</div><button class="teacher-nav mt-3 w-full" onclick="logout()">↪ <span>Hesabdan çıx</span></button></div>
+     <button class="teacher-nav active" data-tab="dashboard" onclick="showTeacherTab('dashboard')"><i data-lucide="bar-chart-3"></i><span>İcmal və statistika</span></button>
+     <button class="teacher-nav" data-tab="students" onclick="showTeacherTab('students')"><i data-lucide="users"></i><span>Şagirdlər</span></button>
+     <button class="teacher-nav" data-tab="results" onclick="showTeacherTab('results')"><i data-lucide="clipboard-check"></i><span>Sınaq nəticələri</span></button>
+     <button class="teacher-nav" data-tab="notes" onclick="showTeacherTab('notes')"><i data-lucide="bell"></i><span>Qeydlər və xəbərdarlıqlar</span></button>
+     <button class="teacher-nav" data-tab="tasks" onclick="showTeacherTab('tasks')"><i data-lucide="check-square"></i><span>Tapşırıqlar</span></button>
+     <button class="teacher-nav" data-tab="content" onclick="showTeacherTab('content')"><i data-lucide="layers"></i><span>Saytın məzmunu</span></button>
+     <button class="teacher-nav" data-tab="profile" onclick="showTeacherTab('profile')"><i data-lucide="user-cog"></i><span>Müəllim profili</span></button>
+     <div class="mt-auto pt-5 border-t border-white/10"><div class="text-xs font-bold">Nicat Məmmədov</div><div class="text-[10px] text-slate-400 mt-1">Müəllim hesabı</div><button class="teacher-nav mt-3 w-full" onclick="logout()"><i data-lucide="log-out"></i><span>Hesabdan çıx</span></button></div>
     </aside>
     <main class="teacher-main">
-     <div class="teacher-topbar"><div><div class="text-xs font-bold text-blue-600 tracking-wide">EDUCONNECT / MÜƏLLİM</div><h2 class="text-2xl font-extrabold mt-1">İdarəetmə paneli</h2><p class="text-xs teacher-muted mt-1" id="teacherToday">Tədris prosesinizə ümumi baxış</p></div><div class="flex items-center gap-2"><span class="hidden sm:inline text-xs teacher-muted">Xoş gəlmisiniz,</span><b class="text-sm">Nicat müəllim</b><div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 grid place-items-center font-black">NM</div></div></div>
      <section id="teacherTab-dashboard" class="teacher-tab active">
       <header class="teacher-design-topbar">
        <div><div class="teacher-breadcrumb">EduConnect / Müəllim</div><h2 class="teacher-page-title">İdarəetmə paneli</h2><p class="teacher-page-subtitle">Tədris prosesinizə ümumi baxış</p></div>
@@ -183,16 +183,16 @@ body.teacher-mode>header,body.teacher-mode>main,body.teacher-mode>footer,body.te
       </header>
       <div class="teacher-section-head"><h3 class="teacher-section-title">Ümumi vəziyyət</h3><p class="teacher-section-subtitle">Şagirdlərinizin cari göstəriciləri və həftəlik fəaliyyəti.</p></div>
       <div class="teacher-kpi-grid">
-       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box blue">♙</div><div><div id="dashStudentCount" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Ümumi şagird</div></div></div>
-       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box green">◎</div><div><div id="dashAverage" class="teacher-kpi-value">—</div><div class="teacher-kpi-label">Orta nəticə</div></div></div>
-       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box violet">▤</div><div><div id="dashTests" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Sınaq sayı</div></div></div>
-       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box amber">↗</div><div><div id="dashRecords" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Daxil edilmiş nəticə</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box blue"><i data-lucide="users"></i></div><div><div id="dashStudentCount" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Ümumi şagird</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box green"><i data-lucide="target"></i></div><div><div id="dashAverage" class="teacher-kpi-value">—</div><div class="teacher-kpi-label">Orta nəticə</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box violet"><i data-lucide="clipboard-list"></i></div><div><div id="dashTests" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Sınaq sayı</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box amber"><i data-lucide="file-check-2"></i></div><div><div id="dashRecords" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Daxil edilmiş nəticə</div></div></div>
       </div>
       <div class="teacher-split-grid">
-       <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Həftənin ən məhsuldar 5 şagirdi</h4><p class="teacher-panel-subtitle">Həftəlik nəticəyə görə</p></div><div class="teacher-icon-box amber">♜</div></div><div id="dashTopStudents" class="teacher-empty-box">Hələ ki, fəal şagird məlumatı yoxdur. Sınaq nəticələri əlavə edildikdən sonra burada görünəcək.</div></div>
-       <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Qırmızı xətdə olan 5 şagird</h4><p class="teacher-panel-subtitle">Aşağı nəticə və geriləməyə görə</p></div><div class="teacher-icon-box rose">⚠</div></div><div id="dashAtRisk" class="teacher-empty-box">Aşağı nəticə göstərən şagird qeydə alınmayıb.</div></div>
+       <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Həftənin ən məhsuldar 5 şagirdi</h4><p class="teacher-panel-subtitle">Həftəlik nəticəyə görə</p></div><div class="teacher-icon-box amber"><i data-lucide="trophy"></i></div></div><div id="dashTopStudents" class="teacher-empty-box">Hələ ki, fəal şagird məlumatı yoxdur. Sınaq nəticələri əlavə edildikdən sonra burada görünəcək.</div></div>
+       <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Qırmızı xətdə olan 5 şagird</h4><p class="teacher-panel-subtitle">Aşağı nəticə və geriləməyə görə</p></div><div class="teacher-icon-box rose"><i data-lucide="alert-triangle"></i></div></div><div id="dashAtRisk" class="teacher-empty-box">Aşağı nəticə göstərən şagird qeydə alınmayıb.</div></div>
       </div>
-      <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Son fəaliyyət</h4><p class="teacher-panel-subtitle">Son əlavə etdiyiniz nəticələr</p></div><button class="teacher-design-button" onclick="showTeacherTab('results')">Nəticələrə keç →</button></div><div id="dashRecent" class="teacher-empty-box teacher-recent-empty"><span class="teacher-empty-icon">▱</span><span>Hələ nəticə daxil edilməyib.</span></div></div>
+      <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Son fəaliyyət</h4><p class="teacher-panel-subtitle">Son əlavə etdiyiniz nəticələr</p></div><button class="teacher-design-button" onclick="showTeacherTab('results')">Nəticələrə keç <i data-lucide="arrow-right"></i></button></div><div id="dashRecent" class="teacher-empty-box teacher-recent-empty"><span class="teacher-empty-icon"><i data-lucide="folder-open"></i></span><span>Hələ nəticə daxil edilməyib.</span></div></div>
      </section>
      <section id="teacherTab-students" class="teacher-tab">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><h3 class="teacher-section-title">Şagirdlərin idarə edilməsi</h3><p class="text-xs teacher-muted mt-1">Şagird əlavə edin, məlumatlarını yeniləyin və kodlarını idarə edin.</p></div><button class="teacher-action" onclick="showStudentEditor()">+ Yeni şagird</button></div>
