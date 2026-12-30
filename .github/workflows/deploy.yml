@@ -25,13 +25,17 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN secret"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
-          verify=$(curl -sS -w '\n%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          # Normalize accidental whitespace or a pasted "Bearer " prefix without exposing the token.
+          CF_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g; s/^Bearer[[:space:]]+//I')
+          verify=$(curl -sS -w '\n%{http_code}' -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
           verify_code=$(printf '%s' "$verify" | tail -n 1)
+          verify_body=$(printf '%s' "$verify" | sed '$d')
           if [ "$verify_code" != "200" ]; then
-            echo "Cloudflare API token is invalid, expired, or not the token value (HTTP $verify_code). Create a new token and replace CLOUDFLARE_API_TOKEN."
+            echo "Cloudflare token verification failed (HTTP $verify_code). Cloudflare response:"
+            printf '%s' "$verify_body" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(JSON.stringify({success:j.success,errors:j.errors},null,2))}catch{console.log("Could not parse Cloudflare error response")}})'
             exit 1
           fi
-          response=$(curl -fsSL -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")
+          response=$(curl -fsSL -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")
           D1_DATABASE_ID=$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const d=(j.result||[]).find(x=>x.name==="educonnect-db");if(!d){console.error("D1 database educonnect-db was not found in this Cloudflare account");process.exit(1)}process.stdout.write(d.uuid)})')
           test -n "$D1_DATABASE_ID" || { echo "Could not resolve D1 database ID"; exit 1; }
           sed -i "s/REPLACE_WITH_YOUR_D1_DATABASE_ID/$D1_DATABASE_ID/" wrangler.toml
