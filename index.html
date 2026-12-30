@@ -69,6 +69,40 @@ function deleteCustomSection(i){CUSTOM_SECTIONS.splice(i,1);localStorage.setItem
 .teacher-table{width:100%;border-collapse:collapse;font-size:12px}.teacher-table th{text-align:left;color:#8290a4;font-weight:750;padding:12px 10px;border-bottom:1px solid #e9eef5}.teacher-table td{padding:13px 10px;border-bottom:1px solid #eff2f6;color:#344258}
 @media(max-width:850px){.teacher-workspace{grid-template-columns:1fr}.teacher-sidebar{display:none}.teacher-main{padding:18px 14px 100px}.teacher-mobile-nav{display:flex;position:fixed;z-index:90;bottom:0;left:0;right:0;overflow:auto;gap:6px;padding:9px;background:#101f3b;box-shadow:0 -5px 24px #0f172a25}.teacher-mobile-nav .teacher-nav{white-space:nowrap;padding:10px 12px;font-size:11px}.teacher-topbar{align-items:flex-start}.teacher-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.teacher-main h2{font-size:23px!important}}
 
+
+/* Dashboard visual language based on the supplied EduConnect design */
+.teacher-design-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px}
+.teacher-breadcrumb{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2563eb;margin-bottom:6px}
+.teacher-page-title{font-size:28px;font-weight:750;letter-spacing:-.02em;color:#0f172a}
+.teacher-page-subtitle{font-size:14px;color:#64748b;margin-top:4px}
+.teacher-greeting{display:flex;align-items:center;gap:12px;font-size:13px;color:#64748b;padding-top:10px}
+.teacher-greeting strong{color:#0f172a}
+.teacher-avatar-pill{width:36px;height:36px;border-radius:50%;background:#eff6ff;color:#2563eb;font-size:13px;font-weight:800;display:grid;place-items:center}
+.teacher-section-head{margin-bottom:16px}
+.teacher-section-subtitle{font-size:13px;color:#64748b;margin-top:3px}
+.teacher-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.teacher-design-card{background:#fff;border:1px solid #e5eaf2;border-radius:14px;box-shadow:0 1px 2px #0f172a0a}
+.teacher-kpi-card{padding:20px;display:flex;align-items:center;gap:16px}
+.teacher-icon-box{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;font-size:21px;font-weight:700}
+.teacher-icon-box.blue{background:#eff6ff;color:#2563eb}.teacher-icon-box.green{background:#ecfdf5;color:#059669}.teacher-icon-box.violet{background:#f5f3ff;color:#7c3aed}.teacher-icon-box.amber{background:#fffbeb;color:#d97706}.teacher-icon-box.rose{background:#fef2f2;color:#dc2626}
+.teacher-kpi-value{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.15;color:#0f172a}
+.teacher-kpi-label{font-size:13px;color:#64748b;margin-top:3px}
+.teacher-split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.teacher-panel{overflow:hidden;display:flex;flex-direction:column}
+.teacher-panel-header{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.teacher-panel-title{font-size:15px;font-weight:750;color:#0f172a}
+.teacher-panel-subtitle{font-size:13px;color:#64748b;margin-top:3px}
+.teacher-empty-box{background:#f8fafc;border-top:1px solid #e5eaf2;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:#64748b;font-size:13px;line-height:1.5;min-height:112px}
+.teacher-recent-empty{min-height:150px}
+.teacher-empty-icon{width:44px;height:44px;border-radius:50%;border:1.5px dashed #cbd5e1;display:grid;place-items:center;color:#94a3b8;font-size:20px}
+.teacher-design-button{display:inline-flex;align-items:center;gap:8px;background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:13px;font-weight:650;cursor:pointer}
+.teacher-design-button:hover{background:#1d4ed8}
+#dashTopStudents,#dashAtRisk{align-items:stretch;text-align:left;padding:18px 22px;gap:13px}
+#dashTopStudents>div,#dashAtRisk>div{width:100%}
+@media(max-width:1100px){.teacher-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.teacher-design-topbar{flex-direction:column}.teacher-greeting{padding-top:0}.teacher-split-grid{grid-template-columns:1fr}.teacher-main{padding:20px}.teacher-page-title{font-size:25px}}
+@media(max-width:480px){.teacher-kpi-grid{grid-template-columns:1fr 1fr;gap:9px}.teacher-kpi-card{padding:13px;gap:9px}.teacher-icon-box{width:36px;height:36px}.teacher-kpi-value{font-size:21px}.teacher-kpi-label{font-size:11px}.teacher-panel-header{padding:16px}.teacher-empty-box{padding:20px 14px}}
+
 </style>
 </head>
 <body>
@@ -153,18 +187,22 @@ function deleteCustomSection(i){CUSTOM_SECTIONS.splice(i,1);localStorage.setItem
     <main class="teacher-main">
      <div class="teacher-topbar"><div><div class="text-xs font-bold text-blue-600 tracking-wide">EDUCONNECT / MÜƏLLİM</div><h2 class="text-2xl font-extrabold mt-1">İdarəetmə paneli</h2><p class="text-xs teacher-muted mt-1" id="teacherToday">Tədris prosesinizə ümumi baxış</p></div><div class="flex items-center gap-2"><span class="hidden sm:inline text-xs teacher-muted">Xoş gəlmisiniz,</span><b class="text-sm">Nicat müəllim</b><div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 grid place-items-center font-black">NM</div></div></div>
      <section id="teacherTab-dashboard" class="teacher-tab active">
-      <div class="mb-5"><h3 class="teacher-section-title">Ümumi vəziyyət</h3><p class="text-xs teacher-muted mt-1">Şagirdlərinizin cari göstəriciləri və həftəlik fəaliyyəti.</p></div>
-      <div class="teacher-stat-grid grid grid-cols-4 gap-3 mb-6">
-       <div class="teacher-card"><div class="teacher-stat"><div class="teacher-stat-icon">♙</div><div><div id="dashStudentCount" class="teacher-stat-value">0</div><div class="teacher-stat-label">Ümumi şagird</div></div></div></div>
-       <div class="teacher-card"><div class="teacher-stat"><div class="teacher-stat-icon">◉</div><div><div id="dashAverage" class="teacher-stat-value">—</div><div class="teacher-stat-label">Orta nəticə</div></div></div></div>
-       <div class="teacher-card"><div class="teacher-stat"><div class="teacher-stat-icon">▤</div><div><div id="dashTests" class="teacher-stat-value">0</div><div class="teacher-stat-label">Sınaq sayı</div></div></div></div>
-       <div class="teacher-card"><div class="teacher-stat"><div class="teacher-stat-icon">↗</div><div><div id="dashRecords" class="teacher-stat-value">0</div><div class="teacher-stat-label">Daxil edilmiş nəticə</div></div></div></div>
+      <header class="teacher-design-topbar">
+       <div><div class="teacher-breadcrumb">EduConnect / Müəllim</div><h2 class="teacher-page-title">İdarəetmə paneli</h2><p class="teacher-page-subtitle">Tədris prosesinizə ümumi baxış</p></div>
+       <div class="teacher-greeting"><span>Xoş gəlmisiniz, <strong>Nicat müəllim</strong></span><div class="teacher-avatar-pill">NM</div></div>
+      </header>
+      <div class="teacher-section-head"><h3 class="teacher-section-title">Ümumi vəziyyət</h3><p class="teacher-section-subtitle">Şagirdlərinizin cari göstəriciləri və həftəlik fəaliyyəti.</p></div>
+      <div class="teacher-kpi-grid">
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box blue">♙</div><div><div id="dashStudentCount" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Ümumi şagird</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box green">◎</div><div><div id="dashAverage" class="teacher-kpi-value">—</div><div class="teacher-kpi-label">Orta nəticə</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box violet">▤</div><div><div id="dashTests" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Sınaq sayı</div></div></div>
+       <div class="teacher-design-card teacher-kpi-card"><div class="teacher-icon-box amber">↗</div><div><div id="dashRecords" class="teacher-kpi-value">0</div><div class="teacher-kpi-label">Daxil edilmiş nəticə</div></div></div>
       </div>
-      <div class="grid lg:grid-cols-2 gap-4">
-       <div class="teacher-card"><div class="flex justify-between items-center gap-2 mb-4"><div><h4 class="font-extrabold text-sm">Həftənin ən məhsuldar 5 şagirdi</h4><p class="text-[11px] teacher-muted mt-1">Həftəlik nəticəyə görə</p></div><span class="text-xl">🏆</span></div><div id="dashTopStudents" class="grid gap-3"></div></div>
-       <div class="teacher-card"><div class="flex justify-between items-center gap-2 mb-4"><div><h4 class="font-extrabold text-sm">Qırmızı xətdə olan 5 şagird</h4><p class="text-[11px] teacher-muted mt-1">Aşağı nəticə və geriləməyə görə</p></div><span class="text-xl">⚠️</span></div><div id="dashAtRisk" class="grid gap-3"></div></div>
+      <div class="teacher-split-grid">
+       <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Həftənin ən məhsuldar 5 şagirdi</h4><p class="teacher-panel-subtitle">Həftəlik nəticəyə görə</p></div><div class="teacher-icon-box amber">♜</div></div><div id="dashTopStudents" class="teacher-empty-box">Hələ ki, fəal şagird məlumatı yoxdur. Sınaq nəticələri əlavə edildikdən sonra burada görünəcək.</div></div>
+       <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Qırmızı xətdə olan 5 şagird</h4><p class="teacher-panel-subtitle">Aşağı nəticə və geriləməyə görə</p></div><div class="teacher-icon-box rose">⚠</div></div><div id="dashAtRisk" class="teacher-empty-box">Aşağı nəticə göstərən şagird qeydə alınmayıb.</div></div>
       </div>
-      <div class="teacher-card mt-4"><div class="flex justify-between items-center gap-3"><div><h4 class="font-extrabold text-sm">Son fəaliyyət</h4><p class="text-[11px] teacher-muted mt-1">Son əlavə etdiyiniz nəticələr</p></div><button class="teacher-soft" onclick="showTeacherTab('results')">Nəticələrə keç</button></div><div id="dashRecent" class="mt-3 text-xs teacher-muted">Hələ nəticə daxil edilməyib.</div></div>
+      <div class="teacher-design-card teacher-panel"><div class="teacher-panel-header"><div><h4 class="teacher-panel-title">Son fəaliyyət</h4><p class="teacher-panel-subtitle">Son əlavə etdiyiniz nəticələr</p></div><button class="teacher-design-button" onclick="showTeacherTab('results')">Nəticələrə keç →</button></div><div id="dashRecent" class="teacher-empty-box teacher-recent-empty"><span class="teacher-empty-icon">▱</span><span>Hələ nəticə daxil edilməyib.</span></div></div>
      </section>
      <section id="teacherTab-students" class="teacher-tab">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><h3 class="teacher-section-title">Şagirdlərin idarə edilməsi</h3><p class="text-xs teacher-muted mt-1">Şagird əlavə edin, məlumatlarını yeniləyin və kodlarını idarə edin.</p></div><button class="teacher-action" onclick="showStudentEditor()">+ Yeni şagird</button></div>
