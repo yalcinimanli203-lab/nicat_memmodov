@@ -1,4 +1,5 @@
 name: Deploy EduConnect Worker
+# Deploys the Worker API, D1 migrations, and static assets.
 
 on:
   push:
