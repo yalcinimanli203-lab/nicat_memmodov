@@ -12,7 +12,7 @@ async function sign(payload, secret){
   return b64url(await crypto.subtle.sign("HMAC",key,enc.encode(payload)));
 }
 async function tokenFor(secret){
-  const payload=b64url(enc.encode(JSON.stringify({role:"teacher",exp:Date.now()+12*60*60*1000})));
+  const payload=b64url(enc.encode(JSON.stringify({role:"teacher",exp:Date.now()+30*24*60*60*1000})));
   return payload+"."+await sign(payload,secret);
 }
 async function verifyToken(request,secret){
